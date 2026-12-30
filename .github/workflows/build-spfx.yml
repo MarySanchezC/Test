@@ -1,0 +1,43 @@
+name: Build SPFx
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      # Busca la carpeta del proyecto SPFx (la que tiene sp-build-web en package.json)
+      - name: Find SPFx project
+        id: find
+        run: |
+          DIR=$(dirname "$(grep -l '"@microsoft/sp-build-web"' $(git ls-files '*package.json') | head -1)")
+          echo "Proyecto SPFx en: $DIR"
+          echo "dir=$DIR" >> "$GITHUB_OUTPUT"
+
+      - name: Install
+        working-directory: ${{ steps.find.outputs.dir }}
+        run: npm install
+
+      - name: Bundle
+        working-directory: ${{ steps.find.outputs.dir }}
+        run: npx gulp bundle --ship
+
+      - name: Package
+        working-directory: ${{ steps.find.outputs.dir }}
+        run: npx gulp package-solution --ship
+
+      - name: Upload .sppkg
+        uses: actions/upload-artifact@v4
+        with:
+          name: skillset-ai-hub-sppkg
+          path: ${{ steps.find.outputs.dir }}/sharepoint/solution/*.sppkg
+          if-no-files-found: error
