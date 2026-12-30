@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "skillset-ai-hub-client-side-solution",
+    "id": "5d1b7e38-92af-4e6b-8c13-70b4a9d2f6e1",
+    "version": "1.0.2.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "CIS LATAM Application Support and Education",
+      "websiteUrl": "https://tdworldwide.sharepoint.com/sites/CISLATAMTrainingandSupportHub",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Skillset AI Hub"
+      },
+      "longDescription": {
+        "default": "Skillset AI Hub (ES, EN, PT-BR) con textos, botones y enlaces editables desde el panel de la web part."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "Skillset AI Hub",
+        "description": "Web part Skillset AI Hub",
+        "id": "c86e42b9-13d7-4f5a-a0e8-9b7d35f1624c",
+        "version": "1.0.2.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/skillset-ai-hub.sppkg"
+  }
+}
